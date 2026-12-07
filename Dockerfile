@@ -1,7 +1,7 @@
 # Bulwark proxy release-candidate profile: Linux amd64, CPython 3.14, non-root.
 # Builder pip selects hash-approved cp314 wheels only; it never executes them.
 # Runtime import/version gates below run in the actual target interpreter.
-FROM python:3.13-slim-trixie@sha256:9d2e5553305c7c7b0097999bb17187c69b921ccd6bc9d40e4bb5ebe652c00285 AS builder
+FROM python:3.15-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 WORKDIR /build
 COPY requirements.lock requirements-postgres.lock ./
 COPY docker/requirements-runtime-check.lock ./
@@ -27,7 +27,7 @@ COPY src/ /app/src/
 COPY config/ /app/config/
 COPY docker/proxy_launcher.py docker/verify_runtime.py /app/docker/
 
-FROM cgr.dev/chainguard/python@sha256:1206ffee8644e6338b3fc8b6e5dc384b03d91ad1df1d6b74fa4255544ac51ad2 AS runtime
+FROM cgr.dev/chainguard/python@sha256:dbf4eef72b07e2112cc104eec4fed2ddf58d2a7e2e488283371f96bab9b94ae8 AS runtime
 COPY --from=builder --chown=65532:65532 /packages /opt/packages
 COPY --from=builder --chown=65532:65532 /app /app
 COPY --from=builder /locks /usr/share/bulwark/locks
